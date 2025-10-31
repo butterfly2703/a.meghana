@@ -1,0 +1,107 @@
+CODEALPHA_TASK 3:
+#include <iostream>
+#include <fstream>
+#include <string>
+
+using namespace std;
+
+void registerUser() {
+    string username, password;
+    cout << "\nUser Registration\n";
+    cout << "Enter username: ";
+    cin >> username;
+    cout << "Enter password: ";
+    cin >> password;
+
+    ofstream file("users.txt", ios::app);
+    if (!file) {
+        cerr << "Error: cannot open users.txt for writing.\n";
+        return;
+    }
+    file << username << ' ' << password << '\n';
+    file.close();
+
+    cout << "Registration successful.\n";
+}
+
+void loginUser() {
+    string username, password, u, p;
+    cout << "\nUser Login\n";
+    cout << "Enter username: ";
+    cin >> username;
+    cout << "Enter password: ";
+    cin >> password;
+
+    ifstream file("users.txt");
+    if (!file) {
+        cerr << "Error: cannot open users.txt for reading.\n";
+        return;
+    }
+
+    bool found = false;
+    while (file >> u >> p) {
+        if (u == username && p == password) {
+            found = true;
+            break;
+        }
+    }
+    file.close();
+
+    if (found)
+        cout << "Login successful. Welcome, " << username << "!\n";
+    else
+        cout << "Invalid username or password.\n";
+}
+
+int main() {
+    int choice;
+    while (true) {
+        cout << "\n1. Register\n2. Login\n3. Exit\nChoose: ";
+        if (!(cin >> choice)) { // handle non-integer input
+            cin.clear();
+            cin.ignore(10000, '\n');
+            cout << "Invalid input. Try again.\n";
+            continue;
+        }
+
+        switch (choice) {
+            case 1: registerUser(); break;
+            case 2: loginUser(); break;
+            case 3: cout << "Exiting.\n"; return 0;
+            default: cout << "Invalid choice. Try again.\n";
+        }
+    }
+}
+
+
+OUTPUT:
+1. Register
+2. Login
+3. Exit
+Choose: 1
+
+User Registration
+Enter username: meghana
+Enter password: 2006
+ERROR!
+Error: cannot open users.txt for writing.
+
+1. Register
+2. Login
+3. Exit-
+Choose: 2
+
+User Login
+Enter username: meghana
+Enter password: 2006
+ERROR!
+Error: cannot open users.txt for reading.
+
+1. Register
+2. Login
+3. Exit
+Choose: 3
+Exiting.
+
+
+=== Code Execution Successful ===

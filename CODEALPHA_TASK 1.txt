@@ -1,0 +1,74 @@
+CODEALPHA_TASK 1:
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main() {
+    int numCourses;
+    cout << "Enter the number of courses: ";
+    cin >> numCourses;
+
+    double totalCredits = 0.0, totalGradePoints = 0.0;
+    double grade, credit;
+    
+    cout << fixed << setprecision(2);
+
+    for (int i = 1; i <= numCourses; i++) {
+        cout << "\nCourse " << i << ":\n";
+        cout << "Enter grade (on 10 or 4 point scale): ";
+        cin >> grade;
+        cout << "Enter credit hours: ";
+        cin >> credit;
+
+        totalCredits += credit;
+        totalGradePoints += (grade * credit);
+    }
+
+    double semesterGPA = totalGradePoints / totalCredits;
+
+    cout << "\n----------------------------------";
+    cout << "\nTotal Credits: " << totalCredits;
+    cout << "\nTotal Grade Points: " << totalGradePoints;
+    cout << "\nSemester GPA: " << semesterGPA;
+
+    // Now take previous CGPA data for overall CGPA
+    double prevCGPA, prevCredits;
+    cout << "\n\nEnter previous CGPA: ";
+    cin >> prevCGPA;
+    cout << "Enter total credits completed before this semester: ";
+    cin >> prevCredits;
+
+    double overallCGPA = ((prevCGPA * prevCredits) + totalGradePoints) / (prevCredits + totalCredits);
+
+    cout << "\n----------------------------------";
+    cout << "\nOverall CGPA: " << overallCGPA;
+    cout << "\n----------------------------------\n";
+
+    return 0;
+}
+output:
+Enter the number of courses: 3
+
+Course 1:
+Enter grade (on 10 or 4 point scale): 9
+Enter credit hours: 3
+
+Course 2:
+Enter grade (on 10 or 4 point scale): 8
+Enter credit hours: 4
+
+Course 3:
+Enter grade (on 10 or 4 point scale): 7
+Enter credit hours: 3
+
+----------------------------------
+Total Credits: 10.00
+Total Grade Points: 81.00
+Semester GPA: 8.10
+
+Enter previous CGPA: 8.20
+Enter total credits completed before this semester: 20
+
+----------------------------------
+Overall CGPA: 8.13
+----------------------------------
